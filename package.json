@@ -1,0 +1,13 @@
+{
+  "name": "eurusd-institutional-scanner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EUR/USD institutional-style scanner for Netlify + Supabase + Twelve Data",
+  "scripts": {
+    "start": "netlify dev"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.56.0",
+    "luxon": "^3.6.1"
+  }
+}

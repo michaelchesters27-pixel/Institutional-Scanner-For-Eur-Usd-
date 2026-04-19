@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EUR/USD Institutional Scanner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">EUR/USD Institutional Scanner</p>
+        <h1>Live Dashboard</h1>
+      </div>
+      <div class="actions">
+        <button id="refreshViewBtn" class="btn secondary">Refresh View</button>
+      </div>
+    </header>
+
+    <section class="hero-grid">
+      <div class="card main-state-card">
+        <div class="card-head">
+          <span class="eyebrow">Current State</span>
+          <span id="lastUpdated" class="muted">Loading...</span>
+        </div>
+        <div class="state-row">
+          <div>
+            <div id="stateBadge" class="state-badge neutral">LOADING</div>
+            <h2 id="statusTitle">Loading scanner...</h2>
+            <p id="statusMessage" class="muted">Please wait</p>
+          </div>
+          <div class="meta-stack">
+            <div class="mini-stat">
+              <span>Pair</span>
+              <strong>EUR/USD</strong>
+            </div>
+            <div class="mini-stat">
+              <span>Bias</span>
+              <strong id="biasValue">-</strong>
+            </div>
+            <div class="mini-stat">
+              <span>Next Scan</span>
+              <strong id="nextScanValue">-</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card trade-card">
+        <div class="card-head">
+          <span class="eyebrow">Latest Idea</span>
+        </div>
+        <div class="trade-grid">
+          <div><span>Direction</span><strong id="ideaDirection">-</strong></div>
+          <div><span>Entry</span><strong id="ideaEntry">-</strong></div>
+          <div><span>Stop</span><strong id="ideaStop">-</strong></div>
+          <div><span>Target</span><strong id="ideaTarget">-</strong></div>
+          <div><span>RR</span><strong id="ideaRR">-</strong></div>
+          <div><span>Status</span><strong id="ideaStatus">-</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <div class="card stat-card"><span>Total Ideas</span><strong id="totalIdeas">0</strong></div>
+      <div class="card stat-card"><span>Wins</span><strong id="winsCount">0</strong></div>
+      <div class="card stat-card"><span>Losses</span><strong id="lossesCount">0</strong></div>
+      <div class="card stat-card"><span>Passed</span><strong id="passedCount">0</strong></div>
+      <div class="card stat-card"><span>Expired</span><strong id="expiredCount">0</strong></div>
+      <div class="card stat-card"><span>Win Rate</span><strong id="winRate">0%</strong></div>
+    </section>
+
+    <section class="levels-grid">
+      <div class="card">
+        <div class="card-head"><span class="eyebrow">Key Levels</span></div>
+        <div class="levels-list">
+          <div><span>PDH</span><strong id="pdhValue">-</strong></div>
+          <div><span>PDL</span><strong id="pdlValue">-</strong></div>
+          <div><span>Asia High</span><strong id="asiaHighValue">-</strong></div>
+          <div><span>Asia Low</span><strong id="asiaLowValue">-</strong></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="eyebrow">Rule Checklist</span></div>
+        <div id="checklist" class="checklist"></div>
+      </div>
+    </section>
+
+    <section class="card table-card">
+      <div class="card-head">
+        <span class="eyebrow">Past Ideas</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>State</th>
+              <th>Dir</th>
+              <th>Entry</th>
+              <th>Stop</th>
+              <th>Target</th>
+              <th>RR</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="ideasTableBody">
+            <tr><td colspan="8">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

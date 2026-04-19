@@ -1,0 +1,136 @@
+:root {
+  --bg: #07111f;
+  --panel: #0b1628;
+  --panel-2: #0d1a2f;
+  --border: rgba(113, 154, 220, 0.18);
+  --text: #f6f8fb;
+  --muted: #9ba9c2;
+  --accent: #4c8dff;
+  --green: #1ed38a;
+  --red: #ff5d6c;
+  --amber: #f5b84b;
+  --blue: #5bb8ff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(76,141,255,.12), transparent 22%),
+    linear-gradient(180deg, #05101d, #07111f 35%, #081321 100%);
+}
+.shell {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 28px 18px 60px;
+}
+.topbar, .hero-grid, .stats-grid, .levels-grid { display: grid; gap: 18px; }
+.topbar { grid-template-columns: 1fr auto; align-items: center; margin-bottom: 18px; }
+.hero-grid { grid-template-columns: 1.6fr 1fr; }
+.stats-grid { grid-template-columns: repeat(6, 1fr); margin: 18px 0; }
+.levels-grid { grid-template-columns: 1fr 1fr; margin-bottom: 18px; }
+.card {
+  background: linear-gradient(180deg, rgba(14,28,50,.95), rgba(9,20,38,.98));
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: 0 16px 38px rgba(0,0,0,.28);
+}
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.eyebrow {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--blue);
+  margin: 0 0 8px;
+}
+h1 { margin: 0; font-size: clamp(32px, 4vw, 42px); }
+h2 { margin: 10px 0 8px; font-size: 32px; }
+.muted { color: var(--muted); }
+.actions { display: flex; gap: 10px; }
+.btn {
+  border: 1px solid var(--border);
+  background: rgba(91,184,255,.08);
+  color: var(--text);
+  border-radius: 14px;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.btn:hover { background: rgba(91,184,255,.14); }
+.state-row {
+  display: grid;
+  grid-template-columns: 1.25fr .75fr;
+  gap: 18px;
+  align-items: center;
+}
+.state-badge {
+  display: inline-flex;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+.state-badge.buy, .tick.pass { background: rgba(30,211,138,.14); color: var(--green); }
+.state-badge.sell, .tick.fail { background: rgba(255,93,108,.14); color: var(--red); }
+.state-badge.passed { background: rgba(245,184,75,.14); color: var(--amber); }
+.state-badge.closed, .state-badge.neutral { background: rgba(91,184,255,.12); color: var(--blue); }
+.meta-stack, .trade-grid, .levels-list { display: grid; gap: 12px; }
+.meta-stack { grid-template-columns: 1fr; }
+.trade-grid { grid-template-columns: repeat(3, 1fr); }
+.trade-grid div, .levels-list div, .mini-stat, .stat-card {
+  background: rgba(255,255,255,.025);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 18px;
+  padding: 14px;
+}
+.trade-grid span, .levels-list span, .mini-stat span, .stat-card span {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.trade-grid strong, .levels-list strong, .mini-stat strong, .stat-card strong {
+  font-size: 20px;
+}
+.stat-card { text-align: center; }
+.checklist { display: grid; gap: 10px; }
+.tick {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.06);
+}
+.table-card { overflow: hidden; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td {
+  padding: 16px 12px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  text-align: left;
+  white-space: nowrap;
+}
+th { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
+tr:last-child td { border-bottom: none; }
+@media (max-width: 1100px) {
+  .hero-grid, .levels-grid, .stats-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .topbar, .state-row, .trade-grid { grid-template-columns: 1fr; }
+  .shell { padding: 18px 12px 40px; }
+  .card { padding: 18px; border-radius: 20px; }
+  h2 { font-size: 24px; }
+}
